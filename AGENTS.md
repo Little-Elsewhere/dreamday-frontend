@@ -1,40 +1,25 @@
 # AGENTS.md
 
-Dreamday travel planning frontend (Next.js App Router, next-intl, shadcn/ui on Base UI).
-
-The folder layout is still incomplete (~80% of the intended organization). Match nearby files before inventing patterns. When unsure where a file belongs, or when a change would add a new top-level / feature layout, ask the user before creating or moving structure.
+Dreamday frontend: Next.js App Router, next-intl, Tailwind CSS 4. Product behavior comes from the specs in the root repo's `openspec/`; this repo was rebuilt from them, and the code before the rebuild is kept under the `legacy` tag for reference only.
 
 ## Conventions
 
-Enforceable rules live in `.claude/rules/*.md`. Beyond those:
-
+- No explanatory comments in code or config; explain intent through naming and commit messages. ESLint enforces this in TypeScript.
 - Prefer Server Components; keep Client Components small and leaf-level.
-- In feature `actions/`, keep HTTP/session helpers in separate files from `'use server'` modules.
+- The browser never holds auth tokens: Next.js calls the backend server-side with `API_BASE_URL`, and mutations go through Server Actions.
+- Every UI string lives in `messages/vi.json` and `messages/en.json` with the same keys (a unit test checks this). Backend error codes are translation keys.
 - Locale-aware links and redirects come from `@/i18n/navigation`, not `next/link` / `next/navigation`.
-- Regexes live only in a global `src/constants/` or feature `constants/` module, as a `const` or a property of a `const` object. Semgrep rejects them anywhere else, including a local `const`.
+- Mobile first, checked on mobile, tablet and laptop viewports.
 
-### shadcn/ui
+## Design language
 
-Add components with the shadcn CLI (`npx shadcn@latest info` for project context).
+Quiet luxury: calm, restrained and easy to use.
 
-- Semantic colors only (`bg-primary`, `text-muted-foreground`), never raw palette values.
-- `className` on components is for layout only; don't override their colors.
-- Use `flex` + `gap-*`, not `space-x-*` / `space-y-*`.
-- No manual `z-index` on overlays (Dialog, Sheet, Popover, …).
-- Icons in `Button` use `data-icon="inline-start"` / `"inline-end"`, no sizing classes.
+- Warm neutral palette from the semantic tokens in `src/app/globals.css` (`bg-background`, `text-muted-foreground`, `bg-primary`, …); never raw palette values, and no saturated accents beyond `destructive`.
+- Be Vietnam Pro at light and regular weights; large light headings, small uppercase labels with wide tracking, generous whitespace and hairline borders instead of shadows.
+- One clear primary action per screen; secondary actions are quiet (outline or text).
+- Motion is subtle and short; respect `prefers-reduced-motion`.
 
 ## Before finishing
 
-- Run the checks relevant to what you touched: `pnpm lint`, `pnpm typecheck`, `pnpm test:unit`.
-- E2E integration specs need the backend API and Mailpit running.
-- Commits follow Conventional Commits (commitlint via Husky + CI).
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+Run `pnpm format:check`, `pnpm lint`, `pnpm typecheck`, `pnpm test:unit` and, for UI changes, `pnpm test:e2e`. Commits follow Conventional Commits.

@@ -1,85 +1,48 @@
-import '@/app/globals.css'
+import '../globals.css'
 
-import type { Metadata, Viewport } from 'next'
+import type { Metadata } from 'next'
+import { Be_Vietnam_Pro } from 'next/font/google'
 import { notFound } from 'next/navigation'
 import { hasLocale, NextIntlClientProvider } from 'next-intl'
-import { ReactNode } from 'react'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 
-import { SerwistProvider } from '@/app/serwist'
-import { serverEnv } from '@/env/server'
-import { beVietnamPro } from '@/fonts'
+import { SiteFooter } from '@/components/site-footer'
+import { SiteHeader } from '@/components/site-header'
 import { routing } from '@/i18n/routing'
-import { cn } from '@/utils/cn'
 
-const appName = serverEnv.NEXT_PUBLIC_APP_NAME
-const appDefaultTitle = serverEnv.NEXT_PUBLIC_APP_DEFAULT_TITLE
-const appTitleTemplate = serverEnv.NEXT_PUBLIC_APP_TITLE_TEMPLATE
-const appDescription = serverEnv.NEXT_PUBLIC_APP_DESCRIPTION
+const beVietnamPro = Be_Vietnam_Pro({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-be-vietnam-pro',
+  display: 'swap',
+})
 
-export const metadata: Metadata = {
-  applicationName: appName,
-  manifest: '/manifest.webmanifest',
-  title: {
-    default: appDefaultTitle,
-    template: appTitleTemplate,
-  },
-  description: appDescription,
-  appleWebApp: {
-    capable: true,
-    title: appDefaultTitle,
-    statusBarStyle: 'default',
-  },
-  formatDetection: {
-    telephone: false,
-  },
-  openGraph: {
-    type: 'website',
-    siteName: appName,
-    title: {
-      default: appDefaultTitle,
-      template: appTitleTemplate,
-    },
-    description: appDescription,
-  },
-  twitter: {
-    card: 'summary',
-    title: {
-      default: appDefaultTitle,
-      template: appTitleTemplate,
-    },
-    description: appDescription,
-  },
-}
-
-export const viewport: Viewport = {
-  themeColor: '#ffffff',
-}
-
-type Props = {
-  children: ReactNode
-  params: Promise<{ locale: string }>
-}
-
-export const generateStaticParams = async () => {
+export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
 }
 
-const LocaleLayout = async ({ children, params }: Props) => {
+export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'metadata' })
+  return { title: t('title'), description: t('description') }
+}
 
+export default async function LocaleLayout({ children, params }: LayoutProps<'/[locale]'>) {
+  const { locale } = await params
   if (!hasLocale(routing.locales, locale)) {
     notFound()
   }
+  setRequestLocale(locale)
 
   return (
-    <html lang={locale} className={cn('font-be-vietnam-pro', beVietnamPro.variable)}>
-      <body>
-        <SerwistProvider swUrl="/serwist/sw.js">
-          <NextIntlClientProvider locale={locale}>{children}</NextIntlClientProvider>
-        </SerwistProvider>
+    <html lang={locale} className={beVietnamPro.variable}>
+      <body className="flex min-h-dvh flex-col font-sans">
+        <NextIntlClientProvider>
+          <SiteHeader />
+          <main className="flex flex-1 flex-col">{children}</main>
+          <SiteFooter />
+        </NextIntlClientProvider>
       </body>
     </html>
   )
 }
-
-export default LocaleLayout

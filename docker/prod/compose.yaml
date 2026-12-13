@@ -1,20 +1,14 @@
-name: dreamday-prod
+name: dreamday-frontend
 
 services:
-  app:
+  frontend:
+    image: dreamday-frontend:prod
     build:
       context: ../..
       dockerfile: docker/prod/Dockerfile
-      args:
-        NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:?}
-        NEXT_PUBLIC_APP_DEFAULT_TITLE: ${NEXT_PUBLIC_APP_DEFAULT_TITLE:?}
-        NEXT_PUBLIC_APP_TITLE_TEMPLATE: ${NEXT_PUBLIC_APP_TITLE_TEMPLATE:?}
-        NEXT_PUBLIC_APP_DESCRIPTION: ${NEXT_PUBLIC_APP_DESCRIPTION:?}
-        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:?}
-        MAINTENANCE_MODE: ${MAINTENANCE_MODE:-false}
     init: true
     restart: unless-stopped
     env_file:
-      - ../../.env
+      - .env
     ports:
-      - '4000:4000'
+      - '127.0.0.1:4000:4000'
