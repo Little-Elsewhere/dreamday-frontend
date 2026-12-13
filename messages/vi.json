@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "title": "Dreamday",
+    "description": "Lên kế hoạch cho chuyến đi cùng nhau, nhẹ nhàng và rõ ràng."
+  },
+  "header": {
+    "home": "Trang chủ Dreamday",
+    "language": "Ngôn ngữ"
+  },
+  "home": {
+    "eyebrow": "Lên kế hoạch du lịch",
+    "title": "Những chuyến đi được chuẩn bị chu đáo, cho cả nhóm.",
+    "lead": "Lịch trình, việc cần chuẩn bị và chi phí ở cùng một nơi, để mọi người cùng nhìn một kế hoạch."
+  },
+  "footer": {
+    "rights": "© Dreamday"
+  }
+}

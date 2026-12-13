@@ -1,41 +1,7 @@
-# Version control and editor tooling
 .git
-.github
-.agents
-.claude
-.cursor
-.storybook
-.vscode
-
-# Installed dependencies and generated build output
-node_modules
-**/node_modules
-.pnpm-store
 .next
-**/.next
-out
-
-# Test and Storybook artifacts
-coverage
-test-results
+node_modules
 playwright-report
-blob-report
-storybook-static
-vitest.config.ts
-vitest.shims.d.ts
-
-# Local environment and machine-specific files
-.env*
-*.tsbuildinfo
-*.log
-.DS_Store
-
-# Local-only documentation and maintenance files
-documents
-design
-README.md
-AGENTS.md
-CLAUDE.md
-CONTRIBUTING.md
-DATABASE_DESIGN_REPORT.md
-Makefile
+test-results
+docker/*/.env
+.env

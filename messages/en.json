@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "title": "Dreamday",
+    "description": "Plan trips together, calmly and clearly."
+  },
+  "header": {
+    "home": "Dreamday home",
+    "language": "Language"
+  },
+  "home": {
+    "eyebrow": "Trip planning",
+    "title": "Thoughtfully prepared trips, for the whole group.",
+    "lead": "The schedule, the things to prepare and the costs in one place, so everyone follows one plan."
+  },
+  "footer": {
+    "rights": "© Dreamday"
+  }
+}

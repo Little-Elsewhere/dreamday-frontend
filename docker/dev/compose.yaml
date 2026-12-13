@@ -1,29 +1,27 @@
-name: dreamday-dev
+name: dreamday-frontend-dev
 
 services:
-  app:
+  frontend:
+    image: dreamday-frontend:dev
     build:
       context: ../..
       dockerfile: docker/dev/Dockerfile
     init: true
     env_file:
-      - ../../.env
+      - .env
     ports:
-      - '127.0.0.1:4000:4000'
-      # Keep Node inspector ports local to this machine.
-      - '127.0.0.1:9229:9229'
-      - '127.0.0.1:9230:9230'
+      - '4000:4000'
     volumes:
       - type: bind
         source: ../..
         target: /app
       - type: volume
-        source: dev_node_modules
+        source: frontend_node_modules
         target: /app/node_modules
       - type: volume
-        source: dev_next
+        source: frontend_next
         target: /app/.next
 
 volumes:
-  dev_node_modules:
-  dev_next:
+  frontend_node_modules:
+  frontend_next:

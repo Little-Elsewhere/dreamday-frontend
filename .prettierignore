@@ -1,9 +1,5 @@
-# Ignore artifacts:
-build
-coverage
+pnpm-lock.yaml
 .next
-.env
-CHANGELOG.md
-
-# Agent rules (keep code examples verbatim)
-.claude/rules
+next-env.d.ts
+playwright-report
+test-results
