@@ -15,7 +15,7 @@ Dreamday frontend: Next.js App Router, next-intl, Tailwind CSS 4. Product behavi
 
 Quiet luxury: calm, restrained and easy to use.
 
-- Warm neutral palette from the semantic tokens in `src/app/globals.css` (`bg-background`, `text-muted-foreground`, `bg-primary`, …); never raw palette values, and no saturated accents beyond `destructive`.
+- Bright and elegant: ivory background, white cards, muted sage `primary`/`accent` and a thin champagne `highlight` for small details, all from the semantic tokens in `src/app/globals.css`; never raw palette values, and no saturated colors beyond `destructive`.
 - Be Vietnam Pro at light and regular weights; large light headings, small uppercase labels with wide tracking, generous whitespace and hairline borders instead of shadows.
 - One clear primary action per screen; secondary actions are quiet (outline or text).
 - Motion is subtle and short; respect `prefers-reduced-motion`.
