@@ -5,7 +5,7 @@ export function SiteFooter() {
 
   return (
     <footer className="border-t">
-      <div className="text-muted-foreground mx-auto w-full max-w-5xl px-6 py-8 text-xs md:px-10">
+      <div className="text-muted-foreground mx-auto w-full max-w-6xl px-6 py-8 text-xs md:px-10">
         {t('rights')}
       </div>
     </footer>

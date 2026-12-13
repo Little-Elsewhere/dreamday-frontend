@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   output: 'standalone',
   reactCompiler: true,
   poweredByHeader: false,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
 }
 
 export default withNextIntl(nextConfig)

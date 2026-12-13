@@ -5,14 +5,145 @@
   },
   "header": {
     "home": "Trang chủ Dreamday",
-    "language": "Ngôn ngữ"
+    "language": "Ngôn ngữ",
+    "login": "Đăng nhập",
+    "register": "Tạo tài khoản",
+    "trips": "Chuyến đi",
+    "password": "Đổi mật khẩu",
+    "logout": "Đăng xuất",
+    "account": "Tài khoản"
   },
   "home": {
     "eyebrow": "Lên kế hoạch du lịch",
     "title": "Những chuyến đi được chuẩn bị chu đáo, cho cả nhóm.",
-    "lead": "Lịch trình, việc cần chuẩn bị và chi phí ở cùng một nơi, để mọi người cùng nhìn một kế hoạch."
+    "lead": "Lịch trình, việc cần chuẩn bị và chi phí ở cùng một nơi, để mọi người cùng nhìn một kế hoạch.",
+    "start": "Bắt đầu lên kế hoạch",
+    "login": "Tôi đã có tài khoản",
+    "features": {
+      "schedule": {
+        "title": "Lịch trình rõ ràng",
+        "body": "Từng ngày, từng điểm đến, theo đúng múi giờ nơi bạn tới."
+      },
+      "checklist": {
+        "title": "Chuẩn bị chu đáo",
+        "body": "Danh sách việc cần làm chung, ai nhận việc gì đều rõ."
+      },
+      "expenses": {
+        "title": "Chi phí minh bạch",
+        "body": "Ghi lại khoản chi và biết ai cần trả ai bao nhiêu."
+      }
+    }
   },
   "footer": {
     "rights": "© Dreamday"
+  },
+  "auth": {
+    "aside": {
+      "title": "Mỗi chuyến đi đẹp bắt đầu từ một kế hoạch nhẹ nhàng.",
+      "body": "Dreamday giữ mọi chi tiết ở một nơi, để cả nhóm chỉ việc tận hưởng."
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Mật khẩu",
+      "newPassword": "Mật khẩu mới",
+      "currentPassword": "Mật khẩu hiện tại",
+      "displayName": "Tên hiển thị",
+      "showPassword": "Hiện mật khẩu",
+      "hidePassword": "Ẩn mật khẩu"
+    },
+    "passwordRules": {
+      "title": "Mật khẩu cần có",
+      "length": "8–128 ký tự",
+      "uppercase": "Một chữ hoa",
+      "lowercase": "Một chữ thường",
+      "digit": "Một chữ số",
+      "special": "Một ký tự đặc biệt"
+    },
+    "login": {
+      "title": "Chào mừng trở lại",
+      "subtitle": "Đăng nhập để tiếp tục kế hoạch của bạn.",
+      "submit": "Đăng nhập",
+      "forgot": "Quên mật khẩu?",
+      "noAccount": "Chưa có tài khoản?",
+      "register": "Tạo tài khoản",
+      "resetDone": "Mật khẩu đã được đổi. Hãy đăng nhập bằng mật khẩu mới.",
+      "verifyFirst": "Email của bạn chưa được xác thực. Hãy mở link trong email chúng tôi đã gửi.",
+      "resend": "Gửi lại email xác thực",
+      "lockedHint": "Bạn có thể đặt lại mật khẩu để mở khóa ngay.",
+      "resetLink": "Đặt lại mật khẩu"
+    },
+    "register": {
+      "title": "Tạo tài khoản",
+      "subtitle": "Chỉ mất một phút để bắt đầu.",
+      "submit": "Tạo tài khoản",
+      "haveAccount": "Đã có tài khoản?",
+      "login": "Đăng nhập"
+    },
+    "checkEmail": {
+      "title": "Kiểm tra email của bạn",
+      "body": "Chúng tôi đã gửi một link tới {email}. Link có hiệu lực trong 15 phút.",
+      "resend": "Gửi lại email",
+      "resent": "Nếu email tồn tại, chúng tôi đã gửi link.",
+      "back": "Quay lại đăng nhập"
+    },
+    "verify": {
+      "title": "Xác thực email",
+      "body": "Bấm nút bên dưới để hoàn tất việc xác thực email của bạn.",
+      "submit": "Xác thực email",
+      "doneTitle": "Email đã được xác thực",
+      "doneBody": "Tài khoản của bạn đã sẵn sàng.",
+      "login": "Đăng nhập",
+      "missing": "Link xác thực không đầy đủ.",
+      "resendTitle": "Yêu cầu link mới",
+      "resendBody": "Nhập email để nhận link xác thực mới.",
+      "resendSubmit": "Gửi link mới"
+    },
+    "forgot": {
+      "title": "Quên mật khẩu",
+      "subtitle": "Nhập email của bạn, chúng tôi sẽ gửi link đặt lại mật khẩu.",
+      "submit": "Gửi link đặt lại",
+      "sent": "Nếu email tồn tại, chúng tôi đã gửi link đặt lại mật khẩu. Link có hiệu lực trong 15 phút.",
+      "back": "Quay lại đăng nhập"
+    },
+    "reset": {
+      "title": "Đặt mật khẩu mới",
+      "subtitle": "Chọn một mật khẩu mới cho tài khoản của bạn.",
+      "submit": "Đặt mật khẩu mới",
+      "missing": "Link đặt lại không đầy đủ.",
+      "requestNew": "Yêu cầu link mới"
+    },
+    "changePassword": {
+      "title": "Đổi mật khẩu",
+      "subtitle": "Sau khi đổi, các thiết bị khác sẽ bị đăng xuất.",
+      "submit": "Đổi mật khẩu",
+      "done": "Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất."
+    },
+    "errors": {
+      "email_invalid": "Email không đúng định dạng.",
+      "password_length": "Mật khẩu cần dài 8–128 ký tự.",
+      "password_missing_uppercase": "Mật khẩu cần có ít nhất một chữ hoa.",
+      "password_missing_lowercase": "Mật khẩu cần có ít nhất một chữ thường.",
+      "password_missing_digit": "Mật khẩu cần có ít nhất một chữ số.",
+      "password_missing_special": "Mật khẩu cần có ít nhất một ký tự đặc biệt.",
+      "password_incorrect": "Mật khẩu hiện tại không đúng.",
+      "display_name_length": "Tên hiển thị cần dài 1–50 ký tự.",
+      "required": "Vui lòng điền thông tin này.",
+      "invalid_credentials": "Email hoặc mật khẩu không đúng.",
+      "email_not_verified": "Email chưa được xác thực.",
+      "login_locked": "Đăng nhập tạm khóa 30 phút vì sai mật khẩu nhiều lần.",
+      "token_invalid": "Link không còn hiệu lực.",
+      "token_expired": "Link đã hết hạn.",
+      "server_busy": "Hệ thống đang bận. Vui lòng thử lại sau ít phút.",
+      "server_unreachable": "Không kết nối được tới máy chủ. Vui lòng thử lại.",
+      "request_timeout": "Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại.",
+      "internal_error": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+      "validation_failed": "Vui lòng kiểm tra lại thông tin.",
+      "unauthenticated": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại."
+    }
+  },
+  "trips": {
+    "title": "Chuyến đi của bạn",
+    "empty": "Bạn chưa có chuyến đi nào.",
+    "soon": "Tính năng tạo chuyến đi sẽ sớm có mặt tại đây."
   }
 }

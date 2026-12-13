@@ -5,14 +5,145 @@
   },
   "header": {
     "home": "Dreamday home",
-    "language": "Language"
+    "language": "Language",
+    "login": "Log in",
+    "register": "Create account",
+    "trips": "Trips",
+    "password": "Change password",
+    "logout": "Log out",
+    "account": "Account"
   },
   "home": {
     "eyebrow": "Trip planning",
     "title": "Thoughtfully prepared trips, for the whole group.",
-    "lead": "The schedule, the things to prepare and the costs in one place, so everyone follows one plan."
+    "lead": "The schedule, the things to prepare and the costs in one place, so everyone follows one plan.",
+    "start": "Start planning",
+    "login": "I already have an account",
+    "features": {
+      "schedule": {
+        "title": "A clear schedule",
+        "body": "Day by day, stop by stop, in the time zone of each place."
+      },
+      "checklist": {
+        "title": "Prepared together",
+        "body": "One shared list of things to do, with who takes what."
+      },
+      "expenses": {
+        "title": "Costs in the open",
+        "body": "Record what was spent and see who owes whom."
+      }
+    }
   },
   "footer": {
     "rights": "© Dreamday"
+  },
+  "auth": {
+    "aside": {
+      "title": "Every lovely trip begins with a calm plan.",
+      "body": "Dreamday keeps every detail in one place, so the group can simply enjoy."
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "newPassword": "New password",
+      "currentPassword": "Current password",
+      "displayName": "Display name",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "passwordRules": {
+      "title": "Your password needs",
+      "length": "8–128 characters",
+      "uppercase": "One uppercase letter",
+      "lowercase": "One lowercase letter",
+      "digit": "One digit",
+      "special": "One special character"
+    },
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Log in to continue planning.",
+      "submit": "Log in",
+      "forgot": "Forgot your password?",
+      "noAccount": "No account yet?",
+      "register": "Create one",
+      "resetDone": "Your password was changed. Log in with your new password.",
+      "verifyFirst": "Your email is not verified yet. Open the link in the email we sent you.",
+      "resend": "Resend the verification email",
+      "lockedHint": "You can reset your password to unlock it right away.",
+      "resetLink": "Reset password"
+    },
+    "register": {
+      "title": "Create your account",
+      "subtitle": "It takes a minute to get started.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "login": "Log in"
+    },
+    "checkEmail": {
+      "title": "Check your email",
+      "body": "We sent a link to {email}. It stays valid for 15 minutes.",
+      "resend": "Resend the email",
+      "resent": "If the email exists, we have sent a link.",
+      "back": "Back to log in"
+    },
+    "verify": {
+      "title": "Verify your email",
+      "body": "Press the button below to finish verifying your email.",
+      "submit": "Verify email",
+      "doneTitle": "Your email is verified",
+      "doneBody": "Your account is ready.",
+      "login": "Log in",
+      "missing": "This verification link is incomplete.",
+      "resendTitle": "Get a new link",
+      "resendBody": "Enter your email to receive a new verification link.",
+      "resendSubmit": "Send a new link"
+    },
+    "forgot": {
+      "title": "Forgot your password",
+      "subtitle": "Enter your email and we will send you a reset link.",
+      "submit": "Send reset link",
+      "sent": "If the email exists, we have sent a reset link. It stays valid for 15 minutes.",
+      "back": "Back to log in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "Pick a new password for your account.",
+      "submit": "Set new password",
+      "missing": "This reset link is incomplete.",
+      "requestNew": "Request a new link"
+    },
+    "changePassword": {
+      "title": "Change password",
+      "subtitle": "Your other devices will be logged out.",
+      "submit": "Change password",
+      "done": "Your password was changed. Your other devices were logged out."
+    },
+    "errors": {
+      "email_invalid": "Enter a valid email.",
+      "password_length": "Use 8–128 characters.",
+      "password_missing_uppercase": "Add at least one uppercase letter.",
+      "password_missing_lowercase": "Add at least one lowercase letter.",
+      "password_missing_digit": "Add at least one digit.",
+      "password_missing_special": "Add at least one special character.",
+      "password_incorrect": "Your current password is wrong.",
+      "display_name_length": "Use 1–50 characters.",
+      "required": "Please fill this in.",
+      "invalid_credentials": "The email or password is wrong.",
+      "email_not_verified": "Your email is not verified yet.",
+      "login_locked": "Login is locked for 30 minutes after too many wrong passwords.",
+      "token_invalid": "This link is no longer valid.",
+      "token_expired": "This link has expired.",
+      "server_busy": "We are busy right now. Please try again in a few minutes.",
+      "server_unreachable": "We could not reach the server. Please try again.",
+      "request_timeout": "That took too long. Please try again.",
+      "internal_error": "Something went wrong. Please try again.",
+      "validation_failed": "Please check the details.",
+      "unauthenticated": "Your session ended. Please log in again."
+    }
+  },
+  "trips": {
+    "title": "Your trips",
+    "empty": "You have no trips yet.",
+    "soon": "Creating trips will arrive here soon."
   }
 }
