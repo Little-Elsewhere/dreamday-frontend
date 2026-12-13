@@ -56,6 +56,13 @@
   --border: oklch(0.918 0.008 95);
   --input: oklch(0.9 0.01 95);
   --ring: oklch(0.66 0.07 168);
+  --avatar-sage: oklch(0.9 0.04 165);
+  --avatar-sand: oklch(0.91 0.04 80);
+  --avatar-sky: oklch(0.9 0.04 235);
+  --avatar-rose: oklch(0.9 0.04 15);
+  --avatar-lavender: oklch(0.9 0.04 295);
+  --avatar-olive: oklch(0.9 0.045 120);
+  --avatar-ink: oklch(0.32 0.03 250);
 }
 
 .dark {
@@ -79,6 +86,13 @@
   --border: oklch(0.31 0.012 250);
   --input: oklch(0.34 0.012 250);
   --ring: oklch(0.7 0.07 168);
+  --avatar-sage: oklch(0.38 0.05 165);
+  --avatar-sand: oklch(0.4 0.05 80);
+  --avatar-sky: oklch(0.38 0.05 235);
+  --avatar-rose: oklch(0.38 0.05 15);
+  --avatar-lavender: oklch(0.38 0.05 295);
+  --avatar-olive: oklch(0.38 0.05 120);
+  --avatar-ink: oklch(0.95 0.01 95);
 }
 
 @layer base {
