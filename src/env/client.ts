@@ -1,9 +1,0 @@
-import { clientEnvSchema } from '@/schemas/env'
-
-export const clientEnv = clientEnvSchema.parse({
-  NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME,
-  NEXT_PUBLIC_APP_DEFAULT_TITLE: process.env.NEXT_PUBLIC_APP_DEFAULT_TITLE,
-  NEXT_PUBLIC_APP_TITLE_TEMPLATE: process.env.NEXT_PUBLIC_APP_TITLE_TEMPLATE,
-  NEXT_PUBLIC_APP_DESCRIPTION: process.env.NEXT_PUBLIC_APP_DESCRIPTION,
-  NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
-})
