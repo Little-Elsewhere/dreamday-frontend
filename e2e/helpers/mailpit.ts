@@ -1,78 +1,56 @@
-import { EMAIL_TOKEN_QUERY } from '../constants/patterns'
-import { E2E_MAILPIT_URL } from './env'
+const mailpitUrl = process.env.MAILPIT_URL ?? 'http://localhost:8025'
 
-type MailpitAddress = { Address: string }
-type MailpitMessageSummary = {
+type MailpitSummary = {
   ID: string
+  To: { Address: string }[]
   Subject: string
-  To: MailpitAddress[]
-  Created: string
 }
 
-type MailpitMessage = MailpitMessageSummary & {
-  Text?: string
-  HTML?: string
+export type ReceivedEmail = {
+  subject: string
+  text: string
 }
 
-const listMessages = async (): Promise<MailpitMessageSummary[]> => {
-  const response = await fetch(`${E2E_MAILPIT_URL}/api/v1/messages?limit=50`)
+async function listMessagesTo(address: string): Promise<MailpitSummary[]> {
+  const query = new URLSearchParams({ query: `to:"${address}"` })
+  const response = await fetch(`${mailpitUrl}/api/v1/search?${query}`)
   if (!response.ok) {
-    throw new Error(`Mailpit list failed: ${response.status}`)
+    throw new Error(`Mailpit search failed with ${response.status}`)
   }
-  const body = (await response.json()) as { messages?: MailpitMessageSummary[] }
-  return body.messages ?? []
+  const body = (await response.json()) as { messages: MailpitSummary[] }
+  return body.messages
 }
 
-const readMessage = async (id: string): Promise<MailpitMessage> => {
-  const response = await fetch(`${E2E_MAILPIT_URL}/api/v1/message/${id}`)
+async function readMessage(id: string): Promise<ReceivedEmail> {
+  const response = await fetch(`${mailpitUrl}/api/v1/message/${id}`)
   if (!response.ok) {
-    throw new Error(`Mailpit message failed: ${response.status}`)
+    throw new Error(`Mailpit read failed with ${response.status}`)
   }
-  return (await response.json()) as MailpitMessage
+  const body = (await response.json()) as { Subject: string; Text: string }
+  return { subject: body.Subject, text: body.Text }
 }
 
-const extractToken = (content: string): string | null => {
-  const match = content.match(EMAIL_TOKEN_QUERY)
-  return match?.[1] ? decodeURIComponent(match[1]) : null
-}
-
-export const waitForEmailToken = async ({
-  to,
-  subjectIncludes,
+export async function waitForEmails(
+  address: string,
+  count: number,
   timeoutMs = 15_000,
-}: {
-  to: string
-  subjectIncludes: string
-  timeoutMs?: number
-}): Promise<string> => {
+): Promise<ReceivedEmail[]> {
   const deadline = Date.now() + timeoutMs
-  const needle = to.toLowerCase()
-
   while (Date.now() < deadline) {
-    const messages = await listMessages()
-    const candidate = messages.find(
-      (message) =>
-        message.Subject.includes(subjectIncludes) &&
-        message.To.some((entry) => entry.Address.toLowerCase() === needle),
-    )
-    if (candidate) {
-      const full = await readMessage(candidate.ID)
-      const token = extractToken(`${full.Text ?? ''}\n${full.HTML ?? ''}`)
-      if (token) return token
+    const messages = await listMessagesTo(address)
+    if (messages.length >= count) {
+      const oldestFirst = [...messages].reverse()
+      return Promise.all(oldestFirst.map((message) => readMessage(message.ID)))
     }
-    await new Promise((resolve) => setTimeout(resolve, 400))
+    await new Promise((resolve) => setTimeout(resolve, 250))
   }
-
-  throw new Error(`Timed out waiting for Mailpit email to ${to} (${subjectIncludes})`)
+  throw new Error(`Expected ${count} emails to ${address} within ${timeoutMs} ms`)
 }
 
-export const isMailpitReachable = async (): Promise<boolean> => {
-  try {
-    const response = await fetch(`${E2E_MAILPIT_URL}/api/v1/info`, {
-      signal: AbortSignal.timeout(2_000),
-    })
-    return response.ok
-  } catch {
-    return false
+export function extractLink(email: ReceivedEmail, path: string): string {
+  const link = email.text.split(/\s+/).find((word) => word.includes(path))
+  if (!link) {
+    throw new Error(`The email has no ${path} link`)
   }
+  return link
 }

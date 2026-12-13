@@ -1,65 +1,36 @@
-import { defineConfig, devices } from 'playwright/test'
+import { defineConfig, devices } from '@playwright/test'
 
-import { E2E_BASE_URL } from './e2e/helpers/env'
-
-const browserEnv = {
-  PATH: process.env.PATH,
-  HOME: process.env.HOME,
-  TMPDIR: process.env.TMPDIR,
-  TEMP: process.env.TEMP,
-  TMP: process.env.TMP,
-  SystemRoot: process.env.SystemRoot,
-  LANG: process.env.LANG,
-  LC_ALL: process.env.LC_ALL,
-  DISPLAY: process.env.DISPLAY,
-  WAYLAND_DISPLAY: process.env.WAYLAND_DISPLAY,
-  XDG_RUNTIME_DIR: process.env.XDG_RUNTIME_DIR,
-  LD_LIBRARY_PATH: process.env.LD_LIBRARY_PATH,
-  DYLD_LIBRARY_PATH: process.env.DYLD_LIBRARY_PATH,
-}
+const port = 4100
+const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${port}`
 
 export default defineConfig({
   testDir: './e2e',
   fullyParallel: true,
-  workers: process.env.CI ? 2 : 4,
-  timeout: 60_000,
-  expect: { timeout: 8_000 },
+  forbidOnly: Boolean(process.env.CI),
+  retries: process.env.CI ? 1 : 0,
   reporter: 'list',
   use: {
-    baseURL: E2E_BASE_URL,
-    browserName: 'chromium',
-    headless: true,
-    launchOptions: { env: browserEnv },
+    baseURL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  webServer: {
-    command: 'pnpm dev',
-    url: `${E2E_BASE_URL}/en/auth/login`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-    env: {
-      ...process.env,
-      NEXT_PUBLIC_APP_URL: E2E_BASE_URL,
-      API_BASE_URL:
-        process.env.E2E_API_BASE_URL ?? process.env.API_BASE_URL ?? 'http://localhost:8000',
-      MAINTENANCE_MODE: process.env.MAINTENANCE_MODE ?? 'false',
-    },
-  },
+  webServer: process.env.E2E_BASE_URL
+    ? undefined
+    : {
+        command: process.env.CI ? `pnpm next start --port ${port}` : `pnpm next dev --port ${port}`,
+        url: `${baseURL}/vi`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
   projects: [
-    {
-      name: 'desktop',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 1000 } },
-    },
+    { name: 'mobile', use: { ...devices['Pixel 7'] } },
     {
       name: 'tablet',
-      use: { ...devices['iPad (gen 7)'], browserName: 'chromium' },
-      testMatch: ['**/auth/login-validation.spec.ts', '**/public/**/*.spec.ts'],
+      use: { ...devices['Desktop Chrome'], viewport: { width: 820, height: 1180 } },
     },
     {
-      name: 'mobile',
-      use: { ...devices['iPhone 13'], browserName: 'chromium' },
-      testMatch: ['**/auth/login-validation.spec.ts', '**/public/**/*.spec.ts'],
+      name: 'laptop',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
     },
   ],
 })
