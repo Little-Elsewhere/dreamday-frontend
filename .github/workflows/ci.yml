@@ -102,6 +102,16 @@ jobs:
         ports:
           - 1025:1025
           - 8025:8025
+      rustfs:
+        image: rustfs/rustfs:1.0.4
+        env:
+          RUSTFS_ACCESS_KEY: dreamday
+          RUSTFS_SECRET_KEY: change-me-rustfs
+          RUSTFS_ADDRESS: 0.0.0.0:9000
+          RUSTFS_VOLUMES: /data/rustfs0
+          RUSTFS_UNSAFE_BYPASS_DISK_CHECK: "true"
+        ports:
+          - 9000:9000
     env:
       API_BASE_URL: http://localhost:8000
       E2E_API_BASE_URL: http://localhost:8000
@@ -127,6 +137,18 @@ jobs:
           cache-from: type=gha,scope=backend-e2e
           cache-to: type=gha,mode=max,scope=backend-e2e
 
+      - name: Create the storage buckets
+        env:
+          AWS_ACCESS_KEY_ID: dreamday
+          AWS_SECRET_ACCESS_KEY: change-me-rustfs
+          AWS_DEFAULT_REGION: us-east-1
+        run: |
+          for bucket in dreamday-public dreamday-private; do
+            aws --endpoint-url http://localhost:9000 s3api create-bucket --bucket "$bucket"
+          done
+          aws --endpoint-url http://localhost:9000 s3api put-bucket-policy --bucket dreamday-public \
+            --policy '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::dreamday-public/*"]}]}'
+
       - name: Start the backend
         run: |
           docker run -d --name backend --network host \
@@ -136,6 +158,12 @@ jobs:
             -e DATA_HMAC_KEY="$(openssl rand -base64 32)" \
             -e APP_URL=http://localhost:4100 \
             -e MEDIA_PUBLIC_URL=http://localhost:9000/dreamday-public \
+            -e S3_ENDPOINT=http://localhost:9000 \
+            -e S3_REGION=us-east-1 \
+            -e S3_ACCESS_KEY_ID=dreamday \
+            -e S3_SECRET_ACCESS_KEY=change-me-rustfs \
+            -e S3_PUBLIC_BUCKET=dreamday-public \
+            -e S3_PRIVATE_BUCKET=dreamday-private \
             -e SMTP_URL=smtp://localhost:1025 \
             -e "SMTP_FROM=Dreamday <no-reply@dreamday.test>" \
             dreamday-backend:e2e
