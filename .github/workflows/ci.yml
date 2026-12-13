@@ -109,7 +109,7 @@ jobs:
           RUSTFS_SECRET_KEY: change-me-rustfs
           RUSTFS_ADDRESS: 0.0.0.0:9000
           RUSTFS_VOLUMES: /data/rustfs0
-          RUSTFS_UNSAFE_BYPASS_DISK_CHECK: "true"
+          RUSTFS_UNSAFE_BYPASS_DISK_CHECK: 'true'
         ports:
           - 9000:9000
     env:
