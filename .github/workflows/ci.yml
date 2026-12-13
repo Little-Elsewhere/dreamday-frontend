@@ -83,8 +83,64 @@ jobs:
   e2e:
     name: E2E Tests
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: dreamday
+          POSTGRES_PASSWORD: dreamday
+          POSTGRES_DB: dreamday
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dreamday -d dreamday"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      mailpit:
+        image: axllent/mailpit:latest
+        ports:
+          - 1025:1025
+          - 8025:8025
+    env:
+      API_BASE_URL: http://localhost:8000
+      E2E_API_BASE_URL: http://localhost:8000
+      MAILPIT_URL: http://localhost:8025
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Little-Elsewhere/dreamday-backend
+          ref: develop
+          path: backend
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Build the backend image
+        uses: docker/build-push-action@v7
+        with:
+          context: backend
+          file: backend/docker/prod/Dockerfile
+          tags: dreamday-backend:e2e
+          load: true
+          cache-from: type=gha,scope=backend-e2e
+          cache-to: type=gha,mode=max,scope=backend-e2e
+
+      - name: Start the backend
+        run: |
+          docker run -d --name backend --network host \
+            -e APP_PORT=8000 \
+            -e DATABASE_URL=postgres://dreamday:dreamday@localhost:5432/dreamday \
+            -e DATA_ENCRYPTION_KEY="$(openssl rand -base64 32)" \
+            -e DATA_HMAC_KEY="$(openssl rand -base64 32)" \
+            -e APP_URL=http://localhost:4100 \
+            -e MEDIA_PUBLIC_URL=http://localhost:9000/dreamday-public \
+            -e SMTP_URL=smtp://localhost:1025 \
+            -e "SMTP_FROM=Dreamday <no-reply@dreamday.test>" \
+            dreamday-backend:e2e
+          timeout 60 sh -c 'until curl -sf http://localhost:8000/health; do sleep 1; done'
+
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -94,6 +150,11 @@ jobs:
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm build
       - run: pnpm test:e2e
+
+      - name: Show backend logs
+        if: failure()
+        run: docker logs backend
+
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
