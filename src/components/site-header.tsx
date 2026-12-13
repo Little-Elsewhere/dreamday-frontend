@@ -30,7 +30,12 @@ export async function SiteHeader() {
               >
                 {t('trips')}
               </Link>
-              <UserMenu displayName={user.display_name} email={user.email} />
+              <UserMenu
+                userId={user.id}
+                displayName={user.display_name}
+                email={user.email}
+                avatarUrl={user.avatar_url}
+              />
             </>
           ) : (
             <>

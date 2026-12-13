@@ -1,6 +1,6 @@
 'use client'
 
-import { KeyRound, LogOut } from 'lucide-react'
+import { KeyRound, LogOut, UserRound } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useTransition } from 'react'
 
@@ -13,22 +13,34 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { UserAvatar } from '@/components/user-avatar'
 import { logout } from '@/features/auth/actions/logout'
 import { useRouter } from '@/i18n/navigation'
 
-export function UserMenu({ displayName, email }: { displayName: string; email: string }) {
+type UserMenuProps = {
+  userId: string
+  displayName: string
+  email: string
+  avatarUrl: string | null
+}
+
+export function UserMenu({ userId, displayName, email, avatarUrl }: UserMenuProps) {
   const t = useTranslations('header')
   const router = useRouter()
   const [pending, startTransition] = useTransition()
-  const initial = [...displayName.trim()][0]?.toLocaleUpperCase() ?? '?'
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={t('account')}
-        className="bg-accent text-accent-foreground ring-offset-background focus-visible:ring-ring flex size-9 items-center justify-center rounded-full text-sm font-medium ring-offset-2 outline-none focus-visible:ring-2"
+        className="ring-offset-background focus-visible:ring-ring rounded-full ring-offset-2 outline-none focus-visible:ring-2"
       >
-        {initial}
+        <UserAvatar
+          userId={userId}
+          displayName={displayName}
+          avatarUrl={avatarUrl}
+          className="size-9 text-sm"
+        />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-56">
         <DropdownMenuGroup>
@@ -38,6 +50,10 @@ export function UserMenu({ displayName, email }: { displayName: string; email: s
           </DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={() => router.push('/profile')}>
+          <UserRound />
+          {t('profile')}
+        </DropdownMenuItem>
         <DropdownMenuItem onClick={() => router.push('/settings/password')}>
           <KeyRound />
           {t('password')}

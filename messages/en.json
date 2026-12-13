@@ -11,7 +11,8 @@
     "trips": "Trips",
     "password": "Change password",
     "logout": "Log out",
-    "account": "Account"
+    "account": "Account",
+    "profile": "Profile"
   },
   "home": {
     "eyebrow": "Trip planning",
@@ -145,5 +146,33 @@
     "title": "Your trips",
     "empty": "You have no trips yet.",
     "soon": "Creating trips will arrive here soon."
+  },
+  "profile": {
+    "title": "Your profile",
+    "subtitle": "This helps friends recognize you on every trip.",
+    "avatar": {
+      "title": "Profile photo",
+      "hint": "JPEG, PNG or WebP, up to 5 MB. The photo is cropped to a centered square.",
+      "upload": "Upload photo",
+      "replace": "Change photo",
+      "remove": "Remove photo",
+      "uploaded": "Your profile photo was updated.",
+      "removed": "Your profile photo was removed."
+    },
+    "name": {
+      "title": "Display name",
+      "submit": "Save name",
+      "saved": "Your display name was saved."
+    },
+    "details": {
+      "title": "Account",
+      "email": "Email",
+      "createdAt": "Member since"
+    },
+    "errors": {
+      "avatar_unsupported_format": "This image format is not supported. Choose a JPEG, PNG or WebP.",
+      "payload_too_large": "The image is larger than 5 MB.",
+      "avatar_missing": "Choose an image first."
+    }
   }
 }

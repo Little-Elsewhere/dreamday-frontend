@@ -11,7 +11,8 @@
     "trips": "Chuyến đi",
     "password": "Đổi mật khẩu",
     "logout": "Đăng xuất",
-    "account": "Tài khoản"
+    "account": "Tài khoản",
+    "profile": "Hồ sơ"
   },
   "home": {
     "eyebrow": "Lên kế hoạch du lịch",
@@ -145,5 +146,33 @@
     "title": "Chuyến đi của bạn",
     "empty": "Bạn chưa có chuyến đi nào.",
     "soon": "Tính năng tạo chuyến đi sẽ sớm có mặt tại đây."
+  },
+  "profile": {
+    "title": "Hồ sơ của bạn",
+    "subtitle": "Thông tin này giúp bạn bè nhận ra bạn trong mỗi chuyến đi.",
+    "avatar": {
+      "title": "Ảnh đại diện",
+      "hint": "JPEG, PNG hoặc WebP, tối đa 5 MB. Ảnh được cắt vuông ở giữa.",
+      "upload": "Tải ảnh lên",
+      "replace": "Đổi ảnh",
+      "remove": "Gỡ ảnh",
+      "uploaded": "Đã cập nhật ảnh đại diện.",
+      "removed": "Đã gỡ ảnh đại diện."
+    },
+    "name": {
+      "title": "Tên hiển thị",
+      "submit": "Lưu tên",
+      "saved": "Đã lưu tên hiển thị."
+    },
+    "details": {
+      "title": "Tài khoản",
+      "email": "Email",
+      "createdAt": "Ngày tạo tài khoản"
+    },
+    "errors": {
+      "avatar_unsupported_format": "Định dạng ảnh không được hỗ trợ. Hãy chọn JPEG, PNG hoặc WebP.",
+      "payload_too_large": "Ảnh vượt quá 5 MB.",
+      "avatar_missing": "Hãy chọn một ảnh."
+    }
   }
 }

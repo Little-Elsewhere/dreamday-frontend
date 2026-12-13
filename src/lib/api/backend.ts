@@ -9,8 +9,9 @@ export type ApiResult<T> =
   { ok: true; status: number; data: T } | { ok: false; status: number; error: ApiError }
 
 type CallOptions = {
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
+  upload?: { bytes: Uint8Array<ArrayBuffer>; contentType: string }
   token?: string
   locale?: string
 }
@@ -28,11 +29,14 @@ function backendUrl(path: string): string {
 
 export async function callBackend<T = null>(
   path: string,
-  { method = 'GET', body, token, locale }: CallOptions = {},
+  { method = 'GET', body, upload, token, locale }: CallOptions = {},
 ): Promise<ApiResult<T>> {
   const headers: Record<string, string> = { accept: 'application/json' }
   if (body !== undefined) {
     headers['content-type'] = 'application/json'
+  }
+  if (upload) {
+    headers['content-type'] = upload.contentType
   }
   if (token) {
     headers.authorization = `Bearer ${token}`
@@ -46,7 +50,7 @@ export async function callBackend<T = null>(
     response = await fetch(backendUrl(path), {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: upload ? upload.bytes : body === undefined ? undefined : JSON.stringify(body),
       cache: 'no-store',
     })
   } catch {
@@ -54,7 +58,12 @@ export async function callBackend<T = null>(
   }
 
   const text = await response.text()
-  const json: unknown = text ? JSON.parse(text) : null
+  let json: unknown = null
+  try {
+    json = text ? JSON.parse(text) : null
+  } catch {
+    json = null
+  }
   if (response.ok) {
     return { ok: true, status: response.status, data: json as T }
   }
