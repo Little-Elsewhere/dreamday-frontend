@@ -2,18 +2,18 @@ import 'server-only'
 
 import { cache } from 'react'
 
-import { callAsUser } from '@/features/auth/call-as-user'
+import { readAsUser } from '@/features/auth/call-as-user'
 import { readSessionToken } from '@/features/auth/session'
 import type { PublicTrip, Trip } from '@/features/trips/types'
 import { callBackend } from '@/lib/api/backend'
 
 export async function listTrips(): Promise<Trip[]> {
-  const result = await callAsUser<Trip[]>('/trips', {}, '/trips')
+  const result = await readAsUser<Trip[]>('/trips', '/trips')
   return result.ok ? result.data : []
 }
 
 export async function listDeletedTrips(): Promise<Trip[]> {
-  const result = await callAsUser<Trip[]>('/trips/deleted', {}, '/trips/deleted')
+  const result = await readAsUser<Trip[]>('/trips/deleted', '/trips/deleted')
   return result.ok ? result.data : []
 }
 
