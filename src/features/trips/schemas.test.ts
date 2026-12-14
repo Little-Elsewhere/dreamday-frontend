@@ -71,11 +71,11 @@ describe('tripSchema', () => {
   })
 
   it('TRIPS-S8 rejects a too long destination and description', () => {
-    expect(
-      listFieldCodes({ destination: 'a'.repeat(101), description: 'a'.repeat(2001) }),
-    ).toEqual({
-      destination: ['destination_length'],
-      description: ['description_length'],
-    })
+    expect(listFieldCodes({ destination: 'a'.repeat(101), description: 'a'.repeat(2001) })).toEqual(
+      {
+        destination: ['destination_length'],
+        description: ['description_length'],
+      },
+    )
   })
 })
