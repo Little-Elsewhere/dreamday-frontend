@@ -51,10 +51,7 @@ export async function callAsUser(
   })
 }
 
-export async function createTrip(
-  email: string,
-  fields: Partial<TripFields> = {},
-): Promise<string> {
+export async function createTrip(email: string, fields: Partial<TripFields> = {}): Promise<string> {
   const token = await apiToken(email)
   const response = await callAsUser(token, 'POST', '/trips', { ...DALAT, ...fields })
   expect(response.status).toBe(201)

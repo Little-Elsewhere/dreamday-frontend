@@ -1,26 +1,19 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
-import { getLocale } from 'next-intl/server'
 
+import { callAsUser } from '@/features/auth/call-as-user'
 import { type FormState, fromApiError, fromZodError, readFields } from '@/features/auth/form-state'
 import { displayNameSchema } from '@/features/auth/schemas'
-import { clearSessionToken, readSessionToken } from '@/features/auth/session'
-import { redirect } from '@/i18n/navigation'
-import { type ApiResult, callBackend } from '@/lib/api/backend'
+import type { ApiResult } from '@/lib/api/backend'
 
 const MAX_AVATAR_BYTES = 5 * 1024 * 1024
 
-async function sendAsUser<T>(
+function sendAsUser<T>(
   path: string,
-  init: Omit<Parameters<typeof callBackend>[1] & object, 'token' | 'locale'>,
+  options: Parameters<typeof callAsUser>[1],
 ): Promise<ApiResult<T>> {
-  const result = await callBackend<T>(path, { ...init, token: await readSessionToken() })
-  if (!result.ok && result.status === 401) {
-    await clearSessionToken()
-    redirect({ href: '/login?next=/profile', locale: await getLocale() })
-  }
-  return result
+  return callAsUser<T>(path, options, '/profile')
 }
 
 export async function renameProfile(_previous: FormState, formData: FormData): Promise<FormState> {

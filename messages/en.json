@@ -118,34 +118,86 @@
       "subtitle": "Your other devices will be logged out.",
       "submit": "Change password",
       "done": "Your password was changed. Your other devices were logged out."
-    },
-    "errors": {
-      "email_invalid": "Enter a valid email.",
-      "password_length": "Use 8–128 characters.",
-      "password_missing_uppercase": "Add at least one uppercase letter.",
-      "password_missing_lowercase": "Add at least one lowercase letter.",
-      "password_missing_digit": "Add at least one digit.",
-      "password_missing_special": "Add at least one special character.",
-      "password_incorrect": "Your current password is wrong.",
-      "display_name_length": "Use 1–50 characters.",
-      "required": "Please fill this in.",
-      "invalid_credentials": "The email or password is wrong.",
-      "email_not_verified": "Your email is not verified yet.",
-      "login_locked": "Login is locked for 30 minutes after too many wrong passwords.",
-      "token_invalid": "This link is no longer valid.",
-      "token_expired": "This link has expired.",
-      "server_busy": "We are busy right now. Please try again in a few minutes.",
-      "server_unreachable": "We could not reach the server. Please try again.",
-      "request_timeout": "That took too long. Please try again.",
-      "internal_error": "Something went wrong. Please try again.",
-      "validation_failed": "Please check the details.",
-      "unauthenticated": "Your session ended. Please log in again."
     }
   },
   "trips": {
     "title": "Your trips",
+    "subtitle": "Every journey you plan with friends, in one calm place.",
+    "new": "New trip",
     "empty": "You have no trips yet.",
-    "soon": "Creating trips will arrive here soon."
+    "emptyHint": "Create your first trip and invite your friends later.",
+    "trash": "Trash",
+    "roles": {
+      "owner": "Owner",
+      "member": "Member"
+    },
+    "visibility": {
+      "private": "Private",
+      "public": "Public"
+    },
+    "fields": {
+      "name": "Trip name",
+      "destination": "Destination",
+      "description": "Description",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "timezone": "Time zone",
+      "timezoneHint": "New schedule items start in this time zone.",
+      "currency": "Currency",
+      "currencyHint": "Every expense of the trip uses this currency."
+    },
+    "create": {
+      "title": "New trip",
+      "subtitle": "Start with the essentials; you can change them later.",
+      "submit": "Create trip"
+    },
+    "page": {
+      "edit": "Edit trip",
+      "by": "Shared by {name}",
+      "dates": "Dates",
+      "destination": "Destination",
+      "timezone": "Time zone",
+      "currency": "Currency"
+    },
+    "edit": {
+      "title": "Edit trip",
+      "back": "Back to the trip",
+      "detailsTitle": "Details",
+      "submit": "Save changes",
+      "saved": "Your changes were saved.",
+      "visibilityTitle": "Who can see this trip",
+      "privateHint": "Only members can open the trip.",
+      "publicHint": "Anyone with the link can view the trip. Emails, members and expenses stay private.",
+      "makePublic": "Make public",
+      "makePrivate": "Make private",
+      "nowPublic": "The trip is now public.",
+      "nowPrivate": "The trip is now private.",
+      "deleteTitle": "Delete trip",
+      "deleteHint": "The trip moves to your trash. You can restore it at any time.",
+      "delete": "Delete trip",
+      "confirmDelete": "Delete this trip? You can restore it from the trash.",
+      "confirm": "Yes, delete",
+      "cancel": "Cancel"
+    },
+    "cover": {
+      "title": "Cover photo",
+      "hint": "JPEG, PNG or WebP, up to 5 MB.",
+      "upload": "Upload cover",
+      "replace": "Change cover",
+      "remove": "Remove cover",
+      "uploaded": "The cover photo was updated.",
+      "removed": "The cover photo was removed.",
+      "alt": "Cover photo of {name}"
+    },
+    "trashPage": {
+      "title": "Trash",
+      "subtitle": "Deleted trips stay here until you restore them.",
+      "empty": "Your trash is empty.",
+      "deletedOn": "Deleted on {date}",
+      "restore": "Restore",
+      "restored": "{name} was restored.",
+      "back": "Back to your trips"
+    }
   },
   "profile": {
     "title": "Your profile",
@@ -174,5 +226,40 @@
       "payload_too_large": "The image is larger than 5 MB.",
       "avatar_missing": "Choose an image first."
     }
+  },
+  "errors": {
+    "email_invalid": "Enter a valid email.",
+    "password_length": "Use 8–128 characters.",
+    "password_missing_uppercase": "Add at least one uppercase letter.",
+    "password_missing_lowercase": "Add at least one lowercase letter.",
+    "password_missing_digit": "Add at least one digit.",
+    "password_missing_special": "Add at least one special character.",
+    "password_incorrect": "Your current password is wrong.",
+    "display_name_length": "Use 1–50 characters.",
+    "required": "Please fill this in.",
+    "invalid_credentials": "The email or password is wrong.",
+    "email_not_verified": "Your email is not verified yet.",
+    "login_locked": "Login is locked for 30 minutes after too many wrong passwords.",
+    "token_invalid": "This link is no longer valid.",
+    "token_expired": "This link has expired.",
+    "server_busy": "We are busy right now. Please try again in a few minutes.",
+    "server_unreachable": "We could not reach the server. Please try again.",
+    "request_timeout": "That took too long. Please try again.",
+    "internal_error": "Something went wrong. Please try again.",
+    "validation_failed": "Please check the details.",
+    "unauthenticated": "Your session ended. Please log in again.",
+    "name_length": "Use 1–100 characters.",
+    "destination_length": "Use at most 100 characters.",
+    "description_length": "Use at most 2000 characters.",
+    "end_date_before_start": "The end date cannot be before the start date.",
+    "trip_too_long": "A trip can last at most 365 days.",
+    "date_required": "Choose a date.",
+    "timezone_invalid": "Choose a time zone from the list.",
+    "currency_invalid": "Choose a currency from the list.",
+    "cover_unsupported_format": "This image format is not supported. Choose a JPEG, PNG or WebP.",
+    "payload_too_large": "The image is larger than 5 MB.",
+    "cover_missing": "Choose an image first.",
+    "trip_owner_only": "Only the trip owner can do this.",
+    "not_found": "This trip no longer exists."
   }
 }
