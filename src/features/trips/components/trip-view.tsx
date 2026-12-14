@@ -8,6 +8,7 @@ import { TripCover } from '@/features/trips/components/trip-cover'
 import { formatTripDates } from '@/features/trips/format'
 import type { PublicTrip, Trip, TripDetails } from '@/features/trips/types'
 import { Link } from '@/i18n/navigation'
+import { cn } from '@/lib/utils'
 
 async function TripLayout({
   trip,
@@ -44,7 +45,7 @@ async function TripLayout({
         </div>
         {actions}
       </header>
-      <dl className="grid gap-6 border-y py-6 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-6 border-y py-6 lg:grid-cols-4">
         {trip.destination && <Fact label={t('page.destination')}>{trip.destination}</Fact>}
         <Fact label={t('page.dates')}>
           {formatTripDates(format, trip.start_date, trip.end_date)}
@@ -86,7 +87,10 @@ export async function MemberTripView({ trip }: { trip: Trip }) {
       }
       actions={
         trip.role === 'owner' && (
-          <Link href={`/trips/${trip.id}/edit`} className={buttonVariants({ variant: 'outline' })}>
+          <Link
+            href={`/trips/${trip.id}/edit`}
+            className={cn(buttonVariants({ variant: 'outline' }), 'self-start sm:self-auto')}
+          >
             <Pencil data-icon="inline-start" />
             {t('page.edit')}
           </Link>

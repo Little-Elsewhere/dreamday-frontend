@@ -5,6 +5,7 @@ import { getLocale } from 'next-intl/server'
 
 import { callAsUser } from '@/features/auth/call-as-user'
 import { type FormState, fromApiError, fromZodError, readFields } from '@/features/auth/form-state'
+import { removeImage, uploadImage } from '@/features/auth/upload-image'
 import { tripSchema } from '@/features/trips/schemas'
 import type { Trip, Visibility } from '@/features/trips/types'
 import { redirect } from '@/i18n/navigation'
@@ -97,4 +98,25 @@ export async function restoreTrip(tripId: string): Promise<FormState> {
   }
   revalidatePath('/[locale]/trips', 'layout')
   return { status: 'success', code: 'restored', values: { name: result.data.name } }
+}
+
+export async function uploadCover(
+  tripId: string,
+  _previous: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const state = await uploadImage(
+    formData,
+    'cover',
+    `/trips/${tripId}/cover`,
+    `/trips/${tripId}/edit`,
+  )
+  revalidatePath('/[locale]/trips', 'layout')
+  return state
+}
+
+export async function removeCover(tripId: string): Promise<FormState> {
+  const state = await removeImage(`/trips/${tripId}/cover`, `/trips/${tripId}/edit`)
+  revalidatePath('/[locale]/trips', 'layout')
+  return state
 }

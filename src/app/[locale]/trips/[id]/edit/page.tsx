@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 
 import { updateTrip } from '@/features/trips/actions/trips'
 import { findMemberTrip } from '@/features/trips/api'
+import { CoverForm } from '@/features/trips/components/cover-form'
 import { DeleteTrip } from '@/features/trips/components/delete-trip'
 import { TripForm } from '@/features/trips/components/trip-form'
 import { VisibilityForm } from '@/features/trips/components/visibility-form'
@@ -60,6 +61,9 @@ export default async function EditTripPage({ params }: PageProps<'/[locale]/trip
             currencies={currencyOptions(locale)}
             submitLabel={t('edit.submit')}
           />
+        </Section>
+        <Section title={t('cover.title')}>
+          <CoverForm tripId={trip.id} tripName={trip.name} coverUrl={trip.cover_url} />
         </Section>
         <Section title={t('edit.visibilityTitle')}>
           <VisibilityForm tripId={trip.id} visibility={trip.visibility} />

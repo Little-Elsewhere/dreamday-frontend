@@ -5,9 +5,8 @@ import { revalidatePath } from 'next/cache'
 import { callAsUser } from '@/features/auth/call-as-user'
 import { type FormState, fromApiError, fromZodError, readFields } from '@/features/auth/form-state'
 import { displayNameSchema } from '@/features/auth/schemas'
+import { removeImage, uploadImage } from '@/features/auth/upload-image'
 import type { ApiResult } from '@/lib/api/backend'
-
-const MAX_AVATAR_BYTES = 5 * 1024 * 1024
 
 function sendAsUser<T>(
   path: string,
@@ -31,35 +30,13 @@ export async function renameProfile(_previous: FormState, formData: FormData): P
 }
 
 export async function uploadAvatar(_previous: FormState, formData: FormData): Promise<FormState> {
-  const file = formData.get('avatar')
-  if (!(file instanceof File) || file.size === 0) {
-    return { status: 'error', fields: { avatar: ['avatar_missing'] } }
-  }
-  if (file.size > MAX_AVATAR_BYTES) {
-    return { status: 'error', fields: { avatar: ['payload_too_large'] } }
-  }
-  const result = await sendAsUser<null>('/me/avatar', {
-    method: 'PUT',
-    upload: {
-      bytes: new Uint8Array(await file.arrayBuffer()),
-      contentType: file.type || 'application/octet-stream',
-    },
-  })
-  if (!result.ok) {
-    if (result.status === 413) {
-      return { status: 'error', fields: { avatar: ['payload_too_large'] } }
-    }
-    return fromApiError(result.error, {})
-  }
+  const state = await uploadImage(formData, 'avatar', '/me/avatar', '/profile')
   revalidatePath('/', 'layout')
-  return { status: 'success', code: 'uploaded' }
+  return state
 }
 
 export async function removeAvatar(): Promise<FormState> {
-  const result = await sendAsUser('/me/avatar', { method: 'DELETE' })
-  if (!result.ok) {
-    return fromApiError(result.error, {})
-  }
+  const state = await removeImage('/me/avatar', '/profile')
   revalidatePath('/', 'layout')
-  return { status: 'success', code: 'removed' }
+  return state
 }
