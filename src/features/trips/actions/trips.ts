@@ -1,0 +1,64 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { getLocale } from 'next-intl/server'
+
+import { callAsUser } from '@/features/auth/call-as-user'
+import { type FormState, fromApiError, fromZodError, readFields } from '@/features/auth/form-state'
+import { tripSchema } from '@/features/trips/schemas'
+import type { Trip } from '@/features/trips/types'
+import { redirect } from '@/i18n/navigation'
+
+const TRIP_FIELDS = [
+  'name',
+  'destination',
+  'description',
+  'start_date',
+  'end_date',
+  'default_timezone',
+  'currency',
+] as const
+
+function readTrip(formData: FormData) {
+  const values = readFields(formData, TRIP_FIELDS)
+  return { values, parsed: tripSchema.safeParse(values) }
+}
+
+export async function createTrip(_previous: FormState, formData: FormData): Promise<FormState> {
+  const { values, parsed } = readTrip(formData)
+  if (!parsed.success) {
+    return fromZodError(parsed.error, values)
+  }
+  const result = await callAsUser<Trip>(
+    '/trips',
+    { method: 'POST', body: parsed.data },
+    '/trips/new',
+  )
+  if (!result.ok) {
+    return fromApiError(result.error, values)
+  }
+  revalidatePath('/[locale]/trips', 'page')
+  redirect({ href: `/trips/${result.data.id}`, locale: await getLocale() })
+  return { status: 'success' }
+}
+
+export async function updateTrip(
+  tripId: string,
+  _previous: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const { values, parsed } = readTrip(formData)
+  if (!parsed.success) {
+    return fromZodError(parsed.error, values)
+  }
+  const result = await callAsUser<Trip>(
+    `/trips/${tripId}`,
+    { method: 'PUT', body: parsed.data },
+    `/trips/${tripId}/edit`,
+  )
+  if (!result.ok) {
+    return fromApiError(result.error, values)
+  }
+  revalidatePath('/[locale]/trips', 'layout')
+  return { status: 'success', code: 'saved', values }
+}

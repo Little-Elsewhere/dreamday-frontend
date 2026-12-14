@@ -118,34 +118,86 @@
       "subtitle": "Sau khi đổi, các thiết bị khác sẽ bị đăng xuất.",
       "submit": "Đổi mật khẩu",
       "done": "Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất."
-    },
-    "errors": {
-      "email_invalid": "Email không đúng định dạng.",
-      "password_length": "Mật khẩu cần dài 8–128 ký tự.",
-      "password_missing_uppercase": "Mật khẩu cần có ít nhất một chữ hoa.",
-      "password_missing_lowercase": "Mật khẩu cần có ít nhất một chữ thường.",
-      "password_missing_digit": "Mật khẩu cần có ít nhất một chữ số.",
-      "password_missing_special": "Mật khẩu cần có ít nhất một ký tự đặc biệt.",
-      "password_incorrect": "Mật khẩu hiện tại không đúng.",
-      "display_name_length": "Tên hiển thị cần dài 1–50 ký tự.",
-      "required": "Vui lòng điền thông tin này.",
-      "invalid_credentials": "Email hoặc mật khẩu không đúng.",
-      "email_not_verified": "Email chưa được xác thực.",
-      "login_locked": "Đăng nhập tạm khóa 30 phút vì sai mật khẩu nhiều lần.",
-      "token_invalid": "Link không còn hiệu lực.",
-      "token_expired": "Link đã hết hạn.",
-      "server_busy": "Hệ thống đang bận. Vui lòng thử lại sau ít phút.",
-      "server_unreachable": "Không kết nối được tới máy chủ. Vui lòng thử lại.",
-      "request_timeout": "Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại.",
-      "internal_error": "Đã có lỗi xảy ra. Vui lòng thử lại.",
-      "validation_failed": "Vui lòng kiểm tra lại thông tin.",
-      "unauthenticated": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại."
     }
   },
   "trips": {
     "title": "Chuyến đi của bạn",
+    "subtitle": "Mọi chuyến đi cùng bạn bè, gọn gàng ở một nơi.",
+    "new": "Chuyến đi mới",
     "empty": "Bạn chưa có chuyến đi nào.",
-    "soon": "Tính năng tạo chuyến đi sẽ sớm có mặt tại đây."
+    "emptyHint": "Hãy tạo chuyến đi đầu tiên, rồi mời bạn bè sau.",
+    "trash": "Thùng rác",
+    "roles": {
+      "owner": "Chủ chuyến đi",
+      "member": "Thành viên"
+    },
+    "visibility": {
+      "private": "Riêng tư",
+      "public": "Công khai"
+    },
+    "fields": {
+      "name": "Tên chuyến đi",
+      "destination": "Điểm đến",
+      "description": "Mô tả",
+      "startDate": "Ngày bắt đầu",
+      "endDate": "Ngày kết thúc",
+      "timezone": "Múi giờ",
+      "timezoneHint": "Lịch trình mới bắt đầu theo múi giờ này.",
+      "currency": "Loại tiền",
+      "currencyHint": "Mọi khoản chi của chuyến đi dùng loại tiền này."
+    },
+    "create": {
+      "title": "Chuyến đi mới",
+      "subtitle": "Bắt đầu với những điều cơ bản, bạn có thể đổi sau.",
+      "submit": "Tạo chuyến đi"
+    },
+    "page": {
+      "edit": "Sửa chuyến đi",
+      "by": "Chia sẻ bởi {name}",
+      "dates": "Thời gian",
+      "destination": "Điểm đến",
+      "timezone": "Múi giờ",
+      "currency": "Loại tiền"
+    },
+    "edit": {
+      "title": "Sửa chuyến đi",
+      "back": "Quay lại chuyến đi",
+      "detailsTitle": "Thông tin",
+      "submit": "Lưu thay đổi",
+      "saved": "Đã lưu thay đổi.",
+      "visibilityTitle": "Ai xem được chuyến đi này",
+      "privateHint": "Chỉ thành viên mở được chuyến đi.",
+      "publicHint": "Ai có link đều xem được chuyến đi. Email, thành viên và chi phí vẫn được giữ riêng tư.",
+      "makePublic": "Công khai",
+      "makePrivate": "Chuyển về riêng tư",
+      "nowPublic": "Chuyến đi đã được công khai.",
+      "nowPrivate": "Chuyến đi đã chuyển về riêng tư.",
+      "deleteTitle": "Xóa chuyến đi",
+      "deleteHint": "Chuyến đi sẽ vào thùng rác. Bạn có thể khôi phục bất cứ lúc nào.",
+      "delete": "Xóa chuyến đi",
+      "confirmDelete": "Xóa chuyến đi này? Bạn có thể khôi phục từ thùng rác.",
+      "confirm": "Đồng ý xóa",
+      "cancel": "Hủy"
+    },
+    "cover": {
+      "title": "Ảnh bìa",
+      "hint": "JPEG, PNG hoặc WebP, tối đa 5 MB.",
+      "upload": "Tải ảnh bìa",
+      "replace": "Đổi ảnh bìa",
+      "remove": "Gỡ ảnh bìa",
+      "uploaded": "Đã cập nhật ảnh bìa.",
+      "removed": "Đã gỡ ảnh bìa.",
+      "alt": "Ảnh bìa của {name}"
+    },
+    "trashPage": {
+      "title": "Thùng rác",
+      "subtitle": "Chuyến đi đã xóa nằm ở đây cho tới khi bạn khôi phục.",
+      "empty": "Thùng rác trống.",
+      "deletedOn": "Đã xóa ngày {date}",
+      "restore": "Khôi phục",
+      "restored": "Đã khôi phục {name}.",
+      "back": "Quay lại danh sách chuyến đi"
+    }
   },
   "profile": {
     "title": "Hồ sơ của bạn",
@@ -174,5 +226,40 @@
       "payload_too_large": "Ảnh vượt quá 5 MB.",
       "avatar_missing": "Hãy chọn một ảnh."
     }
+  },
+  "errors": {
+    "email_invalid": "Email không đúng định dạng.",
+    "password_length": "Mật khẩu cần dài 8–128 ký tự.",
+    "password_missing_uppercase": "Mật khẩu cần có ít nhất một chữ hoa.",
+    "password_missing_lowercase": "Mật khẩu cần có ít nhất một chữ thường.",
+    "password_missing_digit": "Mật khẩu cần có ít nhất một chữ số.",
+    "password_missing_special": "Mật khẩu cần có ít nhất một ký tự đặc biệt.",
+    "password_incorrect": "Mật khẩu hiện tại không đúng.",
+    "display_name_length": "Tên hiển thị cần dài 1–50 ký tự.",
+    "required": "Vui lòng điền thông tin này.",
+    "invalid_credentials": "Email hoặc mật khẩu không đúng.",
+    "email_not_verified": "Email chưa được xác thực.",
+    "login_locked": "Đăng nhập tạm khóa 30 phút vì sai mật khẩu nhiều lần.",
+    "token_invalid": "Link không còn hiệu lực.",
+    "token_expired": "Link đã hết hạn.",
+    "server_busy": "Hệ thống đang bận. Vui lòng thử lại sau ít phút.",
+    "server_unreachable": "Không kết nối được tới máy chủ. Vui lòng thử lại.",
+    "request_timeout": "Yêu cầu mất quá nhiều thời gian. Vui lòng thử lại.",
+    "internal_error": "Đã có lỗi xảy ra. Vui lòng thử lại.",
+    "validation_failed": "Vui lòng kiểm tra lại thông tin.",
+    "unauthenticated": "Phiên đăng nhập đã hết. Vui lòng đăng nhập lại.",
+    "name_length": "Tên chuyến đi cần dài 1–100 ký tự.",
+    "destination_length": "Điểm đến dài tối đa 100 ký tự.",
+    "description_length": "Mô tả dài tối đa 2000 ký tự.",
+    "end_date_before_start": "Ngày kết thúc không được trước ngày bắt đầu.",
+    "trip_too_long": "Chuyến đi dài tối đa 365 ngày.",
+    "date_required": "Vui lòng chọn ngày.",
+    "timezone_invalid": "Vui lòng chọn múi giờ trong danh sách.",
+    "currency_invalid": "Vui lòng chọn loại tiền trong danh sách.",
+    "cover_unsupported_format": "Định dạng ảnh không được hỗ trợ. Hãy chọn JPEG, PNG hoặc WebP.",
+    "payload_too_large": "Ảnh lớn hơn 5 MB.",
+    "cover_missing": "Vui lòng chọn ảnh trước.",
+    "trip_owner_only": "Chỉ chủ chuyến đi mới làm được việc này.",
+    "not_found": "Chuyến đi này không còn tồn tại."
   }
 }
