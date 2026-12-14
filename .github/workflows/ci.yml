@@ -159,6 +159,7 @@ jobs:
             -e APP_URL=http://localhost:4100 \
             -e MEDIA_PUBLIC_URL=http://localhost:9000/dreamday-public \
             -e S3_ENDPOINT=http://localhost:9000 \
+            -e S3_PUBLIC_ENDPOINT=http://localhost:9000 \
             -e S3_REGION=us-east-1 \
             -e S3_ACCESS_KEY_ID=dreamday \
             -e S3_SECRET_ACCESS_KEY=change-me-rustfs \
