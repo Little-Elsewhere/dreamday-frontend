@@ -6,7 +6,7 @@ import { getLocale } from 'next-intl/server'
 import { callAsUser } from '@/features/auth/call-as-user'
 import { type FormState, fromApiError, fromZodError, readFields } from '@/features/auth/form-state'
 import { tripSchema } from '@/features/trips/schemas'
-import type { Trip } from '@/features/trips/types'
+import type { Trip, Visibility } from '@/features/trips/types'
 import { redirect } from '@/i18n/navigation'
 
 const TRIP_FIELDS = [
@@ -61,4 +61,17 @@ export async function updateTrip(
   }
   revalidatePath('/[locale]/trips', 'layout')
   return { status: 'success', code: 'saved', values }
+}
+
+export async function changeVisibility(tripId: string, visibility: Visibility): Promise<FormState> {
+  const result = await callAsUser<Trip>(
+    `/trips/${tripId}/visibility`,
+    { method: 'PUT', body: { visibility } },
+    `/trips/${tripId}/edit`,
+  )
+  if (!result.ok) {
+    return fromApiError(result.error, {})
+  }
+  revalidatePath('/[locale]/trips', 'layout')
+  return { status: 'success', code: visibility }
 }
