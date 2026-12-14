@@ -75,3 +75,26 @@ export async function changeVisibility(tripId: string, visibility: Visibility): 
   revalidatePath('/[locale]/trips', 'layout')
   return { status: 'success', code: visibility }
 }
+
+export async function deleteTrip(tripId: string): Promise<FormState> {
+  const result = await callAsUser(`/trips/${tripId}`, { method: 'DELETE' }, `/trips/${tripId}/edit`)
+  if (!result.ok) {
+    return fromApiError(result.error, {})
+  }
+  revalidatePath('/[locale]/trips', 'layout')
+  redirect({ href: '/trips', locale: await getLocale() })
+  return { status: 'success' }
+}
+
+export async function restoreTrip(tripId: string): Promise<FormState> {
+  const result = await callAsUser<Trip>(
+    `/trips/${tripId}/restore`,
+    { method: 'POST' },
+    '/trips/deleted',
+  )
+  if (!result.ok) {
+    return fromApiError(result.error, {})
+  }
+  revalidatePath('/[locale]/trips', 'layout')
+  return { status: 'success', code: 'restored', values: { name: result.data.name } }
+}
